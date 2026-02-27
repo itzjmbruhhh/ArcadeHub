@@ -1,0 +1,391 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import pixel-perfect retro fonts */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&display=swap');
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Retro 8-bit utilities */
+  .pixelated {
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-crisp-edges;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  
+  .retro-border {
+    border-style: solid;
+    border-image: url("data:image/svg+xml,%3csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='m0,0 L0,8 L8,8 L8,0 Z M92,0 L100,0 L100,8 L92,8 Z M0,92 L8,92 L8,100 L0,100 Z M92,92 L92,100 L100,100 L100,92 Z' fill='%23000'/%3e%3c/svg%3e") 8;
+  }
+  
+  .retro-glow {
+    text-shadow: 
+      0 0 5px currentColor,
+      0 0 10px currentColor,
+      0 0 15px currentColor;
+  }
+  
+  .retro-shadow {
+    box-shadow: 
+      4px 4px 0px 0px rgba(0, 0, 0, 0.3),
+      8px 8px 0px 0px rgba(0, 0, 0, 0.1);
+  }
+  
+  .retro-shadow-hover {
+    box-shadow: 
+      6px 6px 0px 0px rgba(0, 0, 0, 0.4),
+      12px 12px 0px 0px rgba(0, 0, 0, 0.1);
+  }
+  
+  .scanlines {
+    position: relative;
+  }
+  
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      transparent 0px,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+@layer base {
+  :root {
+    /* Base theme colors - Softer retro palette */
+    --background: 245 245 235; /* Warm cream */
+    --foreground: 45 55 45;
+    --card: 250 250 240;
+    --card-foreground: 45 55 45;
+    --popover: 250 250 240;
+    --popover-foreground: 45 55 45;
+    --primary: 85 107 47; /* Olive green */
+    --primary-foreground: 255 255 255;
+    --secondary: 189 183 107; /* Dark khaki */
+    --secondary-foreground: 45 55 45;
+    --muted: 235 235 225;
+    --muted-foreground: 85 95 85;
+    --accent: 154 205 50; /* Yellow green */
+    --accent-foreground: 45 55 45;
+    --destructive: 205 92 92;
+    --destructive-foreground: 255 255 255;
+    --border: 107 142 35;
+    --input: 240 240 230;
+    --ring: 154 205 50;
+    --chart-1: 255 215 0;
+    --chart-2: 255 140 0;
+    --chart-3: 147 112 219;
+    --chart-4: 255 105 180;
+    --chart-5: 30 144 255;
+    --radius: 0px;
+    
+    /* Retro 8-bit specific colors - Harmonious palette */
+    --retro-bg: 245 245 235;
+    --retro-surface: 250 250 240;
+    --retro-border: 107 142 35;
+    --retro-accent: 154 205 50;
+    --retro-text: 45 55 45;
+    --retro-muted: 105 115 105;
+    --retro-success: 102 187 106;
+    --retro-warning: 255 193 7;
+    --retro-error: 220 53 69;
+    --retro-info: 23 162 184;
+    
+    /* Game-specific colors */
+    --game-bg: 32 32 32;
+    --game-surface: 48 48 48;
+    --game-accent: 0 255 0;
+    --game-secondary: 255 255 0;
+    --game-danger: 255 0 0;
+  }
+  
+  .dark {
+    /* Dark theme colors - Softer terminal look */
+    --background: 15 20 25; /* Deep blue-gray */
+    --foreground: 140 255 140; /* Soft green */
+    --card: 20 25 30;
+    --card-foreground: 140 255 140;
+    --popover: 20 25 30;
+    --popover-foreground: 140 255 140;
+    --primary: 100 255 100; /* Medium green */
+    --primary-foreground: 15 20 25;
+    --secondary: 60 120 60; /* Muted green */
+    --secondary-foreground: 140 255 140;
+    --muted: 35 40 45;
+    --muted-foreground: 120 200 120;
+    --accent: 255 235 59; /* Soft yellow */
+    --accent-foreground: 15 20 25;
+    --destructive: 239 68 68;
+    --destructive-foreground: 255 255 255;
+    --border: 100 200 100;
+    --input: 25 30 35;
+    --ring: 255 235 59;
+    --chart-1: 140 255 140;
+    --chart-2: 255 235 59;
+    --chart-3: 168 85 247;
+    --chart-4: 236 72 153;
+    --chart-5: 59 130 246;
+    
+    /* Retro 8-bit specific colors for dark mode - Harmonious */
+    --retro-bg: 15 20 25;
+    --retro-surface: 20 25 30;
+    --retro-border: 100 200 100;
+    --retro-accent: 255 235 59;
+    --retro-text: 140 255 140;
+    --retro-muted: 100 160 100;
+    --retro-success: 34 197 94;
+    --retro-warning: 245 158 11;
+    --retro-error: 239 68 68;
+    --retro-info: 14 165 233;
+    
+    /* Game-specific colors for dark mode */
+    --game-bg: 0 0 0;
+    --game-surface: 16 16 16;
+    --game-accent: 0 255 0;
+    --game-secondary: 255 255 0;
+    --game-danger: 255 0 0;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Orbitron', 'Press Start 2P', monospace;
+    font-feature-settings: normal;
+  }
+  
+  /* Retro button styles */
+  .retro-button {
+    @apply bg-retro-surface border-2 border-retro-border text-retro-text;
+    @apply hover:bg-retro-accent hover:text-retro-bg transition-all duration-200;
+    @apply font-mono text-sm font-bold px-4 py-2;
+    border-radius: 0;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .retro-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.4);
+  }
+  
+  .retro-button:active {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Retro card styles */
+  .retro-card {
+    @apply bg-retro-surface border-2 border-retro-border;
+    border-radius: 0;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Retro input styles */
+  .retro-input {
+    @apply bg-retro-bg border-2 border-retro-border text-retro-text;
+    @apply focus:border-retro-accent focus:ring-0 focus:ring-offset-0;
+    border-radius: 0;
+    font-family: 'Orbitron', monospace;
+  }
+  
+  /* Retro shadow utilities */
+  .shadow-retro {
+    box-shadow: 
+      4px 4px 0px 0px rgba(0, 0, 0, 0.2),
+      8px 8px 0px 0px rgba(0, 0, 0, 0.05);
+  }
+  
+  .shadow-retro-hover {
+    box-shadow: 
+      6px 6px 0px 0px rgba(0, 0, 0, 0.3),
+      12px 12px 0px 0px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Retro animations */
+  @keyframes pixel-bounce {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-4px) scale(1.05);
+    }
+  }
+  
+  @keyframes pixel-pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+  
+  @keyframes retro-pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+  
+  @keyframes retro-glow {
+    0%, 100% {
+      text-shadow: 
+        0 0 5px currentColor,
+        0 0 10px currentColor;
+    }
+    50% {
+      text-shadow: 
+        0 0 10px currentColor,
+        0 0 20px currentColor,
+        0 0 30px currentColor;
+    }
+  }
+  
+  @keyframes screen-flicker {
+    0%, 98%, 100% {
+      opacity: 1;
+    }
+    99% {
+      opacity: 0.98;
+    }
+  }
+  
+  .animate-pixel-bounce {
+    animation: pixel-bounce 2s infinite ease-in-out;
+  }
+  
+  .animate-retro-pulse {
+    animation: retro-pulse 2s infinite ease-in-out;
+  }
+  
+  .pixel-pulse {
+    animation: pixel-pulse 2s infinite ease-in-out;
+  }
+  
+  .retro-glow-animate {
+    animation: retro-glow 2s infinite ease-in-out;
+  }
+  
+  .screen-flicker {
+    animation: screen-flicker 0.1s infinite linear;
+  }
+  
+  /* Retro typography */
+  .retro-title {
+    font-family: 'Press Start 2P', monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.2;
+  }
+  
+  .retro-text {
+    font-family: 'Orbitron', monospace;
+    font-weight: 400;
+  }
+  
+  .retro-text-bold {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+  }
+  
+  /* Typography classes */
+  .font-retro {
+    font-family: 'Press Start 2P', monospace !important;
+    line-height: 1.4;
+  }
+  
+  .font-retro-alt {
+    font-family: 'Orbitron', monospace !important;
+    font-weight: 400;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--retro-bg));
+    border: 2px solid rgb(var(--retro-border));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--retro-accent));
+    border: 1px solid rgb(var(--retro-border));
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--retro-border));
+  }
+}
+
+/* Additional responsive and accessibility improvements */
+@media (max-width: 768px) {
+  .retro-title {
+    font-size: 0.875rem;
+    letter-spacing: 1px;
+  }
+  
+  .retro-button {
+    padding: 8px 12px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pixel-bounce,
+  .animate-retro-pulse,
+  .pixel-pulse,
+  .retro-glow-animate,
+  .screen-flicker {
+    animation: none;
+  }
+  
+  * {
+    transition: none !important;
+  }
+}
+
+/* Search result highlighting */
+.search-highlight {
+  background-color: rgb(var(--retro-accent) / 0.3);
+  padding: 1px 2px;
+  border-radius: 2px;
+  font-weight: bold;
+}
+
+/* Better visual feedback for empty search */
+.search-empty {
+  transform: scale(0.98);
+  opacity: 0.8;
+  transition: all 0.2s ease;
+}
+
+.search-found {
+  transform: scale(1);
+  opacity: 1;
+  transition: all 0.2s ease;
+}

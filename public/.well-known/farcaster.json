@@ -1,0 +1,21 @@
+{
+  "frame": {
+    "version": "1",
+    "name": "ArcadeHub",
+    "iconUrl": "https://usdozf7pplhxfvrl.public.blob.vercel-storage.com/thumbnail_dbe753f9-968c-42a9-87c5-6489a630345e-Cn3osPWdOBAoF5MRS5egGEHdVWKdPW",
+    "homeUrl": "https://action-foreign-755.app.ohara.ai",
+    "imageUrl": "https://usdozf7pplhxfvrl.public.blob.vercel-storage.com/thumbnail_dbe753f9-968c-42a9-87c5-6489a630345e-Cn3osPWdOBAoF5MRS5egGEHdVWKdPW",
+    "buttonTitle": "Open with Ohara",
+    "splashImageUrl": "https://usdozf7pplhxfvrl.public.blob.vercel-storage.com/farcaster/splash_images/splash_image1.svg",
+    "splashBackgroundColor": "#ffffff",
+    "tags": [
+      "ohara",
+      "mini-app",
+      "base",
+      "farcaster"
+    ],
+    "primaryCategory": "entertainment",
+    "ogTitle": "ArcadeHub",
+    "ogImageUrl": "https://usdozf7pplhxfvrl.public.blob.vercel-storage.com/thumbnail_dbe753f9-968c-42a9-87c5-6489a630345e-Cn3osPWdOBAoF5MRS5egGEHdVWKdPW"
+  }
+}
